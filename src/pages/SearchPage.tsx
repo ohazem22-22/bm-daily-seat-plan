@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { MetaResponse, SearchResponse, SeatPlanRow } from '../../shared/types';
+import { apiUrl } from '../utils/apiClient';
 import { InteractiveFloorplan } from '../components/InteractiveFloorplan';
 import { SeatResultCard } from '../components/SeatResultCard';
 import { formatUpdatedAt } from '../utils/formatters';
@@ -85,7 +86,7 @@ export function SearchPage() {
   useEffect(() => {
     let active = true;
     setMetaLoading(true);
-    fetch('/api/meta')
+    fetch(apiUrl('/api/meta'))
       .then((res) => {
         if (!res.ok) throw new Error('تعذر تحميل بيانات Daily Seat Plan');
         return res.json() as Promise<MetaResponse>;
@@ -137,7 +138,7 @@ export function SearchPage() {
 
     setSearching(true);
     try {
-      const res = await fetch(`/api/search?q=${encodeURIComponent(trimmed)}`, {
+      const res = await fetch(apiUrl(`/api/search?q=${encodeURIComponent(trimmed)}`), {
         signal: controller.signal,
       });
       const data = (await res.json()) as SearchResponse;

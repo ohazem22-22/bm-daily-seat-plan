@@ -21,6 +21,7 @@ import {
   Users,
 } from 'lucide-react';
 import { MetaResponse, UploadResponse } from '../../shared/types';
+import { apiUrl } from '../utils/apiClient';
 import { formatUpdatedAt } from '../utils/formatters';
 import { ParsedSeatPlanResult, parseSeatPlanFile } from '../utils/seatPlanParser';
 
@@ -60,7 +61,7 @@ export function AdminPage() {
 
   const fetchMeta = async () => {
     try {
-      const res = await fetch('/api/meta');
+      const res = await fetch(apiUrl('/api/meta'));
       if (res.ok) {
         const data = (await res.json()) as MetaResponse;
         setMeta(data);
@@ -75,7 +76,7 @@ export function AdminPage() {
 
     if (password) {
       setAuthChecking(true);
-      fetch('/api/auth', {
+      fetch(apiUrl('/api/auth'), {
         method: 'POST',
         headers: { 'x-admin-password': password },
       })
@@ -109,7 +110,7 @@ export function AdminPage() {
     setAuthChecking(true);
     setAuthError(null);
     try {
-      const res = await fetch('/api/auth', {
+      const res = await fetch(apiUrl('/api/auth'), {
         method: 'POST',
         headers: { 'x-admin-password': candidate },
       });
@@ -202,7 +203,7 @@ export function AdminPage() {
     setPublishSuccess(null);
 
     try {
-      const res = await fetch('/api/upload', {
+      const res = await fetch(apiUrl('/api/upload'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

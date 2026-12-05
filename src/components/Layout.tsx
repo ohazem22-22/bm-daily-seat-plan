@@ -20,7 +20,7 @@ export function Layout({ children }: LayoutProps) {
             className="flex items-center gap-3 text-[#1E1919] transition-opacity hover:opacity-90"
           >
             <img
-              src="/banque-misr-logo.png"
+              src={`${import.meta.env.BASE_URL}banque-misr-logo.png`}
               alt="بنك مصر - Banque Misr"
               width={185}
               height={75}
