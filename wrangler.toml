@@ -1,0 +1,7 @@
+name = "callcenter-seat-plan"
+compatibility_date = "2026-11-01"
+pages_build_output_dir = "dist"
+
+[[kv_namespaces]]
+binding = "SEAT_PLAN_KV"
+id = "5e89db84b21e4d409692d79aad9e6886"

@@ -1,0 +1,5 @@
+/*
+  X-Robots-Tag: noindex, nofollow
+
+/api/*
+  Cache-Control: no-store, no-cache, must-revalidate
